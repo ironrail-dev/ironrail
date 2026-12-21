@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ironrail-demo-mcp": {
+      "command": "ironrail",
+      "args": [
+        "proxy",
+        "--config",
+        "./examples/ironrail.yaml",
+        "--harness",
+        "claude-desktop",
+        "--",
+        "./bin/demo-mcp-server"
+      ]
+    }
+  }
+}

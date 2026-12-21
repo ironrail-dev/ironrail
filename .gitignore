@@ -1,0 +1,26 @@
+# Compiled binaries (root-anchored so cmd/ironrail/ and examples/demo-mcp-server/ are tracked)
+/bin/
+/ironrail
+/ironrail.exe
+/demo-mcp-server
+/demo-mcp-server.exe
+
+# Runtime local state & audit logs
+.ironrail/
+*.jsonl
+schema-pins.json
+
+# Test & coverage outputs
+*.test
+*.out
+coverage.out
+
+# Environment & secrets
+.env
+.env.*
+
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

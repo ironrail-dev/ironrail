@@ -1,0 +1,47 @@
+schema_version: "1"
+org: "acme-corp"
+
+modules:
+  mcp_gateway: enforce
+  llm_finops: off
+  code_guard: off
+  ci_auto_heal: off
+
+policies:
+  dlp:
+    enabled: true
+    mode: block
+    entropy_min: 4.5
+    allowlist_regex:
+      - "^EXAMPLE_PUBLIC_FIXTURE_"
+
+  mcp:
+    schema_pinning: enforce
+    default_tier: tier_1
+    tools:
+      - match: "postgres.query_readonly|github.get_*|*.list_*|*.read_*"
+        tier: tier_0
+
+      - match: "stripe.create_refund"
+        tier: tier_1
+        dedup:
+          enabled: true
+          window_sec: 300
+          key_args:
+            - "charge_id"
+            - "amount"
+
+      - match: "postgres.execute_ddl|postgres.execute_sql|aws.delete_*|aws.scale_*|github.force_push"
+        tier: tier_2
+        hitl:
+          channel: "#secops-approvals"
+          sync_wait_sec: 45
+          ttl_sec: 900
+          fail_mode: closed
+
+  budgets:
+    action_limits:
+      max_tool_calls_per_session: 100
+      max_mutations_per_minute: 10
+      max_mutations_per_session: 25
+      error_streak_circuit_breaker: 4
