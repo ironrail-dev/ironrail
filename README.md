@@ -12,6 +12,14 @@ Ironrail sits transparently between any MCP client (**Claude Code**, **Cursor**,
 
 ---
 
+## 90-Second Demo
+
+[![Ironrail v0.1.0 — 90-Second Terminal Demo](docs/assets/demo-thumbnail-readme.jpg)](https://www.youtube.com/watch?v=TGZ3OHce84o)
+
+Live terminal walkthrough: Tier-0 read-only pass-through, Tier-1 Stripe refund deduplication, `< 2ms` DLP AWS key block, Tier-2 `DROP TABLE` fail-closed TTY HITL deny, and local `ironrail report`.
+
+---
+
 ## Architecture
 
 ```mermaid
