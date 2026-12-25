@@ -4,6 +4,10 @@
 
 Ironrail sits transparently between any MCP client (**Claude Code**, **Cursor**, **Codex**, or custom MCP SDK agents) and upstream MCP servers over `stdio` JSON-RPC 2.0. It enforces deterministic policy in a single static Go binary—zero cloud relay, zero external subprocessors, and zero LLM judges in the hot path.
 
+![Ironrail v0.1.0 — Deterministic MCP Action Governance (Dedup, <2ms DLP, Fail-Closed TTY HITL, Audit Report)](docs/demo.gif)
+
+*22-second loop from `v0.1.0` (`stripe.create_refund` dedup, `<2ms` AWS key DLP block, fail-closed `DROP TABLE` TTY HITL deny, local `ironrail report`) — [Watch the full 90-second YouTube walkthrough](https://www.youtube.com/watch?v=TGZ3OHce84o).*
+
 - **Stop Destructive Actions Before Execution:** Fail-closed Tier-2 Human-in-the-Loop (HITL) approvals over your controlling TTY (with optional Slack Block Kit alert webhooks) with single-use `SHA256(tool + canonical_args)` grant binding and Graceful Park resume (`ironrail_check_approval`).
 - **Stop Double Refunds & Retry Storms:** Sliding-window mutation deduplication over canonical `key_args` plus a 4-error streak Loop Circuit Breaker and Contour A velocity caps.
 - **Stop Secret Leaks in `< 2ms`:** Deterministic regex + Shannon entropy DLP blocks or redacts AWS, Stripe, GitHub, Slack, OpenAI/Anthropic, GCP, PEM, JWT, and database URI secrets before they leave the host.
