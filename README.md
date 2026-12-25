@@ -4,7 +4,7 @@
 
 Ironrail sits transparently between any MCP client (**Claude Code**, **Cursor**, **Codex**, or custom MCP SDK agents) and upstream MCP servers over `stdio` JSON-RPC 2.0. It enforces deterministic policy in a single static Go binary—zero cloud relay, zero external subprocessors, and zero LLM judges in the hot path.
 
-- **Stop Destructive Actions Before Execution:** Fail-closed Tier-2 Human-in-the-Loop (HITL) approvals over your controlling TTY (or Slack Block Kit) with single-use `SHA256(tool + canonical_args)` grant binding and Graceful Park resume (`ironrail_check_approval`).
+- **Stop Destructive Actions Before Execution:** Fail-closed Tier-2 Human-in-the-Loop (HITL) approvals over your controlling TTY (with optional Slack Block Kit alert webhooks) with single-use `SHA256(tool + canonical_args)` grant binding and Graceful Park resume (`ironrail_check_approval`).
 - **Stop Double Refunds & Retry Storms:** Sliding-window mutation deduplication over canonical `key_args` plus a 4-error streak Loop Circuit Breaker and Contour A velocity caps.
 - **Stop Secret Leaks in `< 2ms`:** Deterministic regex + Shannon entropy DLP blocks or redacts AWS, Stripe, GitHub, Slack, OpenAI/Anthropic, GCP, PEM, JWT, and database URI secrets before they leave the host.
 - **Stop MCP Tool Rug-Pulls:** SHA-256 Tool Schema Pinning hashes every tool's `name`, `description`, and `inputSchema` on `tools/list` and blocks execution if an upstream server silently mutates definitions.
@@ -30,7 +30,7 @@ flowchart LR
         direction LR
         Pin["1. Schema Pinning<br/>SHA-256 Anti-Rug-Pull"] --> DLP["2. Deterministic DLP<br/>< 2ms Regex + Entropy"]
         DLP --> Guard["3. Contour A Guard<br/>Dedup + Loop Breaker"]
-        Guard --> HITL["4. Tier-2 HITL Gate<br/>Fail-Closed TTY / Slack"]
+        Guard --> HITL["4. Tier-2 HITL Gate<br/>Fail-Closed TTY (+ Slack Alert)"]
     end
 
     HITL -->|Allowed / Approved| MCP["Upstream MCP Server<br/>(Postgres / Stripe / AWS / GitHub)"]
